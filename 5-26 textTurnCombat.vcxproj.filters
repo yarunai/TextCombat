@@ -1,0 +1,168 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="ソース ファイル">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="ヘッダー ファイル">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="リソース ファイル">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Characters.cpp">
+      <UniqueIdentifier>{779d45de-32e1-4973-a833-1b6f20b68ea7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Characters.h">
+      <UniqueIdentifier>{9bbd5e3b-4e10-421d-8a59-3f85be0a1cbe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scenes.cpp">
+      <UniqueIdentifier>{53a9a343-508f-49bc-8607-5f840e10d902}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Scenes.h">
+      <UniqueIdentifier>{4c9380fb-f2af-4fd5-bb83-acdda7ceb95d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Database">
+      <UniqueIdentifier>{0a76786f-21b2-430f-8e10-28617d8ee33a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Databases">
+      <UniqueIdentifier>{faf9392a-6d5e-4e72-ab02-b67591826d2b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Constants">
+      <UniqueIdentifier>{4c8b3c7b-850b-415e-a8b4-d46c4ece4d66}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="main.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="Utils.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="TItleScene.cpp">
+      <Filter>Scenes.cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="FieldScene.cpp">
+      <Filter>Scenes.cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="BattleScene.cpp">
+      <Filter>Scenes.cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="ResultScene.cpp">
+      <Filter>Scenes.cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Character.cpp">
+      <Filter>Characters.cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Enemy.cpp">
+      <Filter>Characters.cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="Player.cpp">
+      <Filter>Characters.cpp</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyDatabase.h">
+      <Filter>Databases</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemHandler.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="UIManager.cpp">
+      <Filter>ソース ファイル</Filter>
+    </ClCompile>
+    <ClCompile Include="CsvLoader.cpp">
+      <Filter>Database</Filter>
+    </ClCompile>
+    <ClCompile Include="ItemDatabase.cpp">
+      <Filter>Databases</Filter>
+    </ClCompile>
+    <ClCompile Include="EquipmentDatabase.cpp">
+      <Filter>Databases</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayerLevelDatabase.cpp">
+      <Filter>Databases</Filter>
+    </ClCompile>
+    <ClCompile Include="SpellDatabase.cpp">
+      <Filter>Databases</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyDatabase.cpp">
+      <Filter>Databases</Filter>
+    </ClCompile>
+    <ClCompile Include="GameData.cpp">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Utils.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameDefines.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="GameData.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Character.h">
+      <Filter>Characters.h</Filter>
+    </ClInclude>
+    <ClInclude Include="Player.h">
+      <Filter>Characters.h</Filter>
+    </ClInclude>
+    <ClInclude Include="Enemy.h">
+      <Filter>Characters.h</Filter>
+    </ClInclude>
+    <ClInclude Include="TItleScene.h">
+      <Filter>Scenes.h</Filter>
+    </ClInclude>
+    <ClInclude Include="Scene.h">
+      <Filter>Scenes.h</Filter>
+    </ClInclude>
+    <ClInclude Include="BattleScene.h">
+      <Filter>Scenes.h</Filter>
+    </ClInclude>
+    <ClInclude Include="ResultScene.h">
+      <Filter>Scenes.h</Filter>
+    </ClInclude>
+    <ClInclude Include="FieldScene.h">
+      <Filter>Scenes.h</Filter>
+    </ClInclude>
+    <ClInclude Include="SpellDatabase.h">
+      <Filter>Databases</Filter>
+    </ClInclude>
+    <ClInclude Include="Equips.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="EquipmentDatabase.h">
+      <Filter>Databases</Filter>
+    </ClInclude>
+    <ClInclude Include="MEMO.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="Items.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemDatabase.h">
+      <Filter>Databases</Filter>
+    </ClInclude>
+    <ClInclude Include="ItemHandler.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="UIManager.h">
+      <Filter>ヘッダー ファイル</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerLevelDatabase.h">
+      <Filter>Databases</Filter>
+    </ClInclude>
+    <ClInclude Include="CsvLoader.h">
+      <Filter>Database</Filter>
+    </ClInclude>
+    <ClInclude Include="FilePath.h">
+      <Filter>Constants</Filter>
+    </ClInclude>
+    <ClInclude Include="Color.h">
+      <Filter>Constants</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>

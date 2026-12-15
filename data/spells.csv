@@ -1,0 +1,11 @@
+name,mpCost,basePower,type,range,targetStat,buffLastTurn
+ファイア,3,10,Attack,Single,None,0
+フラッマ,10,20,Attack,All,None,0
+ヒール,4,30,Heal,Single,None,0
+レフェクティオ,10,20,Heal,All,None,0
+アタックエンハンス,5,10,Buff,Single,Attack,3
+ウィレース・アウゲオー,10,20,Buff,All,Attack,3
+ディフェンスウィークン,5,10,Debuff,Single,Defense,3
+スクトゥム・フランゴー,10,20,Debuff,All,Defense,3
+スピードドロップ,5,10,Debuff,Single,Speed,3
+ケレリタース・タルドー,10,20,Debuff,All,Speed,3

@@ -1,0 +1,14 @@
+name,description,type,range,healHP,healMP,shopPrice,sellPrice,targetStat,StatUpMin,StatUpMax,hackType,hackDuration
+やくそう,HPを50回復する。,Heal,Single,50,0,20,5,None,0,0,None,0
+上やくそう,HPを100回復する。,Heal,Single,100,0,50,20,None,0,0,None,0
+超やくそう,HPを200回復する。,Heal,Single,200,0,100,50,None,0,0,None,0
+まりょくの水,MPを30回復する,Heal,Single,0,30,20,5,None,0,0,None,0
+まりょくの上水,MPを70回復する,Heal,Single,0,70,100,40,None,0,0,None,0
+復活の粉,HPとMPを半分ずつ回復して復活する,Revive,Single,50,50,-1,200,None,0,0,None,0
+ちからの種,使うとATKが1~3上がる,StatUp,Single,0,0,-1,-1,Attack,1,3,None,0
+まもりの種,使うとDEFが1~3上がる,StatUp,Single,0,0,-1,-1,Defense,1,3,None,0
+すばやさの種,使うとSPDが1~3上がる,StatUp,Single,0,0,-1,-1,Speed,1,3,None,0
+まりょくの種,使うとINTが1~3上がる,StatUp,Single,0,0,-1,-1,MagicPower,1,3,None,0
+かいしんの種,使うとCRIが1~3上がる,StatUp,Single,0,0,-1,-1,Critical,1,3,None,0
+かいひの種,使うとAVDが1~3上昇する,StatUp,Single,0,0,-1,-1,Avoidance,1,3,None,0
+混沌のサイコロ,戦闘中に使用すると、敵味方全てのステータスがシャッフルされる。,RuleHacking,All,0,0,-1,-1,None,0,0,TotalChaosShuffle,3
