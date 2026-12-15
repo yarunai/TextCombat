@@ -8,13 +8,6 @@ ItemUseResult ExecuteItemEffect(std::vector<Character*>& targets, const ItemData
 {
 	ItemUseResult result;
 
-	/*if (targets.empty())
-	{
-		result.isConsumed = false;
-		result.effectText.push_back("‚µ‚©‚µ@Œø‰Ê‚ª–³‚¢I ¥");
-		return result;
-	}*/
-
 	switch (item.type)
 	{
 		case ItemType::Heal:

@@ -141,6 +141,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="EnemyAI.cpp" />
     <ClCompile Include="EnemyDatabase.cpp" />
     <ClCompile Include="EquipmentDatabase.cpp" />
     <ClCompile Include="GameData.cpp" />
@@ -167,6 +168,7 @@
     <ClInclude Include="Color.h" />
     <ClInclude Include="CsvLoader.h" />
     <ClInclude Include="Enemy.h" />
+    <ClInclude Include="EnemyAI.h" />
     <ClInclude Include="EquipmentDatabase.h" />
     <ClInclude Include="FieldScene.h" />
     <ClInclude Include="FilePath.h" />

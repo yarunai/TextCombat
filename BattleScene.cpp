@@ -698,17 +698,23 @@ void BattleScene::Update()
 
 		case BattleState::EnemyTurn://敵のターン、攻撃だけ
 		{
+			//①行動しているEnemyは誰か?
 			Enemy& activeEnemy = enemies[activeEnemyIndex];
 
+			//②プレイヤー側のターゲット候補を抽出
 			auto candidates = GetTargetIndices(true, false);
 			if (candidates.empty())
 			{
+				//プレイヤーが全員死んでたら
 				currentState = BattleState::CheckAlive;
 				break;
 			}
-
+			//③生きてる連中からターゲットを選択
+			//先に攻撃を選ぶ?
 			int targetIdx = candidates[GetRand(candidates.size() - 1)];
 			Player& targetPlayer = gameData->party[targetIdx];
+
+			//実際の攻撃処理&メッセージ詰め込み
 			int actualDamage = activeEnemy.Attack(targetPlayer);
 			std::string msg = activeEnemy.GetName() + "の攻撃！\n" +
 				targetPlayer.GetName() + "に" + std::to_string(actualDamage) + "のダメージ！";
