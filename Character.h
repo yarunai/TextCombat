@@ -1,6 +1,5 @@
 #pragma once
 #include"Items.h"
-#include"SpellDatabase.h"
 #include<string>
 #include<vector>
 #include<map>
@@ -19,6 +18,19 @@ enum class TargetRange
 	Single,
 	All,
 	None
+};
+
+struct MagicSpell
+{
+	std::string name;
+	int mpCost;
+	int basePower;
+	SpellType type;
+	TargetRange range;
+	StatType targetStat;
+	int buffLastTurn;
+
+	bool empty() const { return name.empty(); }
 };
 
 //ステータス名の翻訳関数

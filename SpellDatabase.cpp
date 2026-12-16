@@ -1,7 +1,7 @@
-#include "SpellDatabase.h"
 #include "CsvLoader.h"
 #include <map>
 #include "FilePath.h"
+#include"Character.h"
 
 namespace
 {
@@ -77,6 +77,18 @@ namespace
 
 namespace SpellDatabase
 {
+	void Reload()
+	{
+		std::map<std::string, MagicSpell> newDb;
+		LoadFromCsv(newDb, FilePath::CSV_Spells);
+
+		if (!newDb.empty())
+		{
+			s_spellDb = std::move(newDb);
+			s_isLoaded = true;
+		}
+	}
+
 	MagicSpell Get(const std::string& spellName)
 	{
 		if (!s_isLoaded)
@@ -89,17 +101,5 @@ namespace SpellDatabase
 			return MagicSpell { "" };
 		}
 		return s_spellDb.at(spellName);
-	}
-
-	void Reload()
-	{
-		std::map<std::string, MagicSpell> newDb;
-		LoadFromCsv(newDb, FilePath::CSV_Spells);
-
-		if (!newDb.empty())
-		{
-			s_spellDb = std::move(newDb);
-			s_isLoaded = true;
-		}
 	}
 }

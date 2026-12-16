@@ -69,7 +69,7 @@ ItemUseResult ExecuteItemEffect(std::vector<Character*>& targets, const ItemData
 				result.value1 = statUpAmount;
 				result.isConsumed = true;
 				//メッセージも作っておけば複数シーン間で使いまわせる
-				result.effectText.push_back(StatTypeToString(item.targetStat) + "が" + std::to_string(statUpAmount) + "上がった！ ▼");
+				result.effectText.push_back(StatTypeToString(item) + "が" + std::to_string(statUpAmount) + "上がった！ ▼");
 				break;
 			}
 			break;
