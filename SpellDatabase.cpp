@@ -86,7 +86,7 @@ namespace SpellDatabase
 		//«‘“à‚É‘¶İ‚µ‚È‚¢‚È‚ç
 		if (s_spellDb.count(spellName) == 0)
 		{
-			return MagicSpell { "‚È‚µ" };
+			return MagicSpell { "" };
 		}
 		return s_spellDb.at(spellName);
 	}

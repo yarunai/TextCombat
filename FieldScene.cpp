@@ -219,12 +219,12 @@ void FieldScene::Update()
 											messageManager.Clear();
 											if (!selectedCharacter.IsSellItem(selectedItemName, shopSelectItemNum))
 											{
-												messageManager.AddMessage("そのアイテムは売れません！ ▼");
+												messageManager.AddMessage("そのアイテムは売れません！ ");
 											}
 											else
 											{
 												gameData->gold += ItemDatabase::Get(selectedItemName).sellPrice * shopSelectItemNum;
-												messageManager.AddMessage(selectedItemName + "を" + std::to_string(shopSelectItemNum) + "個売りました！ ▼");
+												messageManager.AddMessage(selectedItemName + "を" + std::to_string(shopSelectItemNum) + "個売りました！ ");
 											}
 											shopStateStack.push_back(ShopMenuState::ShowMsg);
 										}
@@ -247,13 +247,13 @@ void FieldScene::Update()
 											messageManager.Clear();
 											if (gameData->gold < totalGold)
 											{
-												messageManager.AddMessage("お金が足りません！ ▼");
+												messageManager.AddMessage("お金が足りません！ ");
 											}
 											else
 											{
 												selectedCharacter.AddItem(selectedItem.leftText, shopSelectItemNum);
 												gameData->gold -= totalGold;
-												messageManager.AddMessage(selectedCharacter.GetName() + "は" + selectedItem.leftText + "を" + std::to_string(shopSelectItemNum) + "個買いました！ ▼");
+												messageManager.AddMessage(selectedCharacter.GetName() + "は" + selectedItem.leftText + "を" + std::to_string(shopSelectItemNum) + "個買いました！ ");
 											}
 											shopStateStack.push_back(ShopMenuState::ShowMsg);
 											break;

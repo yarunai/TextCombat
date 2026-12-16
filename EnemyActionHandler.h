@@ -19,9 +19,9 @@ inline std::string ActionToString(const Action& action)
 {
 	switch(action)
 	{
-		case Action::Attack: return "の攻撃！ \n";
-		case Action::Defend: return "の防御！ \n";
-		case Action::Item:   return "はアイテムを使った！ \n";
+		case Action::Attack: return "攻撃！ \n";
+		case Action::Defend: return "防御！ \n";
+		case Action::Item:   return "アイテムを使った！ \n";
 			default: return "";
 	}
 }
@@ -36,12 +36,13 @@ struct ActionsInOnce
 };
 
 
-class EnemyAI
+class EnemyActionHandler
 {
 public:
-	EnemyAI(){};
-	EnemyAI& AddAction(const ActionsInOnce& action);
+	EnemyActionHandler(){};
+	EnemyActionHandler& AddAction(const ActionsInOnce& action);
 	std::vector<std::string> ExecuteAction();
 private:
+	//一ターンでやる行動すべてが入ったもの
 	std::vector<ActionsInOnce> m_action;
 };

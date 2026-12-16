@@ -3,6 +3,7 @@
 #include "EnemyDatabase.h"
 #include "PlayerLevelDatabase.h"
 #include "ItemHandler.h"
+#include "EnemyActionHandler.h"
 #include <DxLib.h>
 #include <algorithm>
 #include <iterator>
@@ -142,7 +143,7 @@ void BattleScene::Update()
 			currentTurnIndex = 0; //順番を最初に戻す
 
 			startMsg = enemies[0].GetName() +
-				(enemies.size() == 1 ? std::string("が現れた！ ▼") : std::string("たちが現れた！ ▼"));
+				(enemies.size() == 1 ? std::string("が現れた！") : std::string("たちが現れた！"));
 
 			ShowMessageAndGoto(startMsg, BattleState::CheckAlive);
 			break;
@@ -183,7 +184,7 @@ void BattleScene::Update()
 					{
 						//ターゲット選択を飛ばして即実行
 						gameData->party[activePlayerIndex].StartDefending();
-						std::string msg = gameData->party[activePlayerIndex].GetName() + "は防御の姿勢を取った! ▼";
+						std::string msg = gameData->party[activePlayerIndex].GetName() + "は防御の姿勢を取った!";
 						AdvanceTurnWithMessage(msg);
 						break;
 					}
@@ -195,7 +196,7 @@ void BattleScene::Update()
 
 						if (spells.size() == 0)
 						{
-							ShowMessageAndGoto("しかし、魔法を一つも覚えていない！ ▼", BattleState::PlayerTurn);
+							ShowMessageAndGoto("しかし、魔法を一つも覚えていない！", BattleState::PlayerTurn);
 						}
 						else
 						{
@@ -229,7 +230,7 @@ void BattleScene::Update()
 						std::vector<InventoryItem>& Items = gameData->party[activePlayerIndex].GetPersonalItems();
 						if (Items.empty())
 						{
-							ShowMessageAndGoto("しかし、何も道具を持っていない！ ▼", BattleState::PlayerTurn);
+							ShowMessageAndGoto("しかし、何も道具を持っていない！", BattleState::PlayerTurn);
 						}
 						else
 						{
@@ -245,7 +246,7 @@ void BattleScene::Update()
 					{
 						if (isCurrentBattleBoss)
 						{
-							AdvanceTurnWithMessage("しかし ボスからは逃げられない！ ▼");
+							AdvanceTurnWithMessage("しかし ボスからは逃げられない！");
 							break;
 						}
 
@@ -255,11 +256,11 @@ void BattleScene::Update()
 						if (a % 2 == 0)
 						{
 
-							ShowMessageAndGoto("上手く 逃げ出せた！ ▼", BattleState::Escape);
+							ShowMessageAndGoto("上手く 逃げ出せた！", BattleState::Escape);
 						}
 						else
 						{
-							AdvanceTurnWithMessage("しかし 逃げられなかった！ ▼");
+							AdvanceTurnWithMessage("しかし 逃げられなかった！");
 						}
 						break;
 					}
@@ -389,12 +390,12 @@ void BattleScene::Update()
 									else if (actualAmount == 0)
 									{
 										// activePlayerIndex ではなく対象キャラ gameData->party[i] の名前に修正
-										msg += gameData->party[i].GetName() + "の" + StatTypeToString(usedSpell.targetStat) + "は、これ以上上がらない！\n";
+										msg += gameData->party[i].GetName() + "の" + StatTypeToString(usedSpell) + "は、これ以上上がらない！\n";
 										isFirstHit = false; // 2人目以降でMPが重複消費されるのを防ぐ
 									}
 									else
 									{
-										msg += gameData->party[i].GetName() + "の" + StatTypeToString(usedSpell.targetStat) + "が" + std::to_string(actualAmount) + "上昇した！\n";
+										msg += gameData->party[i].GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "上昇した！\n";
 										isFirstHit = false;
 									}
 								}
@@ -418,7 +419,7 @@ void BattleScene::Update()
 									}
 									else
 									{
-										msg += enemies[i].GetName() + "の" + StatTypeToString(usedSpell.targetStat) + "が" + std::to_string(actualAmount) + "減少した！\n";
+										msg += enemies[i].GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "減少した！\n";
 										isFirstHit = false;
 									}
 								}
@@ -427,7 +428,7 @@ void BattleScene::Update()
 						}
 					}
 
-					msg += " ▼";
+					msg += "";
 					AdvanceTurnWithMessage(msg);
 				}
 				break;
@@ -500,7 +501,7 @@ void BattleScene::Update()
 						auto candidates = GetTargetIndices(isTargetingParty, selectDead);
 						if (candidates.empty())
 						{
-							ShowMessageAndGoto("しかし 対象になる仲間がいない！ ▼", BattleState::ItemSelect);
+							ShowMessageAndGoto("しかし 対象になる仲間がいない！", BattleState::ItemSelect);
 							break;
 						}
 						targetIndex = candidates[0];
@@ -626,11 +627,11 @@ void BattleScene::Update()
 									break;
 
 								case SpellType::Buff:
-									msg += gameData->party[targetIndex].GetName() + "の" + StatTypeToString(usedSpell.targetStat) + "が" + std::to_string(actualAmount) + "上昇した！";
+									msg += gameData->party[targetIndex].GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "上昇した！";
 									break;
 
 								case SpellType::Debuff:
-									msg += enemies[targetIndex].GetName() + "の" + StatTypeToString(usedSpell.targetStat) + "が" + std::to_string(actualAmount) + "減少した！";
+									msg += enemies[targetIndex].GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "減少した！";
 									break;
 							}
 						}
@@ -667,7 +668,7 @@ void BattleScene::Update()
 					msg += "\n" + enemies[targetIndex].GetName() + "を倒した！";
 				}
 
-				msg += " ▼";
+				msg += "";
 				AdvanceTurnWithMessage(msg); //どっちのターンになってもmessagewaitに飛ばす
 			}
 
@@ -712,20 +713,15 @@ void BattleScene::Update()
 			//③生きてる連中からターゲットを選択
 			//先に攻撃を選ぶ?
 			int targetIdx = candidates[GetRand(candidates.size() - 1)];
-			Player& targetPlayer = gameData->party[targetIdx];
+			std::vector<Character*> targetPlayer = { &gameData->party[targetIdx] };
 
+			ActionsInOnce aio = { .actor = &activeEnemy, .targets = targetPlayer, .action = Action::Attack };
 			//実際の攻撃処理&メッセージ詰め込み
-			int actualDamage = activeEnemy.Attack(targetPlayer);
-			std::string msg = activeEnemy.GetName() + "の攻撃！\n" +
-				targetPlayer.GetName() + "に" + std::to_string(actualDamage) + "のダメージ！";
+			std::vector<std::string> msg = EnemyActionHandler()
+				.AddAction(aio)
+				.ExecuteAction();
 
-			if (targetPlayer.IsDead())
-			{
-				msg += "\n" + targetPlayer.GetName() + "は死んでしまった！";
-			}
-			msg += " ▼";
-			AdvanceTurnWithMessage(msg);
-
+			AdvanceTurnWithMessages(msg);
 			break;
 		}
 
@@ -753,7 +749,7 @@ void BattleScene::Update()
 			auto alivePlayers = GetTargetIndices(true, false);
 			if (alivePlayers.empty())
 			{
-				ShowMessageAndGoto("全滅した... ▼", BattleState::Defeat);
+				ShowMessageAndGoto("全滅した...", BattleState::Defeat);
 				break;
 			}
 
@@ -778,9 +774,9 @@ void BattleScene::Update()
 				}
 
 				std::vector<std::string> victoryMsgs;
-				victoryMsgs.push_back("敵をすべて倒した！ ▼");
+				victoryMsgs.push_back("敵をすべて倒した！");
 				victoryMsgs.push_back(livingFirstPerson + "たちは " + std::to_string(earnedExp) +
-					" の経験値と " + std::to_string(earnedGold) + " ゴールド手に入れた！ ▼");
+					" の経験値と " + std::to_string(earnedGold) + " ゴールド手に入れた！");
 
 				//経験値加算・レベルアップ処理
 				std::vector<int> Exps = PlayerLevelDatabase::GetAll();
@@ -793,7 +789,7 @@ void BattleScene::Update()
 						{
 							player.AddLevel();
 							victoryMsgs.push_back(player.GetName() + " はレベル " +
-								std::to_string(player.GetCurrentLevel()) + " に上がった！ ▼");
+								std::to_string(player.GetCurrentLevel()) + " に上がった！");
 						}
 					}
 				}
@@ -1105,7 +1101,7 @@ void BattleScene::UseItemAction(std::vector<Character*>& targetList, int itemInd
 	ItemUseResult result = UseItem(targetList, gameData->party[activePlayerIndex].GetPersonalItems(), itemIndex);
 
 	std::vector<std::string> msgs;
-	msgs.push_back(itemName + "を使った！ ▼");
+	msgs.push_back(itemName + "を使った！");
 
 	if (result.isConsumed)
 	{
@@ -1148,6 +1144,11 @@ void BattleScene::AdvanceTurnWithMessage(const std::string& msg)
 	ShowMessageAndGoto(msg, BattleState::CheckAlive);
 }
 
+void BattleScene::AdvanceTurnWithMessages(const std::vector<std::string>& msgs)
+{
+	currentTurnIndex++;
+	ShowMessagesAndGoto(msgs, BattleState::CheckAlive);
+}
 std::vector<int> BattleScene::GetTargetIndices(bool targetPlayerParty, bool targetDead)
 {
 	std::vector<int> list;

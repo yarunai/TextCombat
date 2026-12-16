@@ -1,6 +1,8 @@
 #pragma once
 #include <vector>
-#include<string>
+#include <string>
+#include "SpellDatabase.h"
+#include "ItemDatabase.h"
 //フィールドのステートを定義
 enum class FieldState
 {
@@ -59,9 +61,10 @@ enum class StatType
 	//将来的に他のステータスも追加出来る
 };
 
-inline std::string StatTypeToString(const StatType& s)
+inline std::string StatTypeToString(const MagicSpell& s)
 {
-	switch (s)
+	auto ss = s.targetStat;
+	switch (ss)
 	{
 		case StatType::MaxHP:       return "最大HP";
 		case StatType::MaxMP:       return "最大MP";
@@ -76,6 +79,26 @@ inline std::string StatTypeToString(const StatType& s)
 		default:                    return ""; // ← どれにも当てはまらない時の保険！
 	}
 }
+
+inline std::string StatTypeToString(const ItemData& s)
+{
+	auto ss = s.targetStat;
+	switch (ss)
+	{
+		case StatType::MaxHP:       return "最大HP";
+		case StatType::MaxMP:       return "最大MP";
+		case StatType::Attack:      return "こうげき力";
+		case StatType::Defense:     return "ぼうぎょ力";
+		case StatType::Speed:       return "すばやさ";
+		case StatType::MagicPower:  return "まりょく";
+		case StatType::Critical:    return "かいしん率";
+		case StatType::Avoidance:   return "かいひ率";
+		case StatType::Penetration: return "かんつう";
+		case StatType::Resistance:  return "ていこう";
+		default:                    return ""; // ← どれにも当てはまらない時の保険！
+	}
+}
+
 //StatTypeの中身をリストにして返す
 inline std::vector<StatType>GetAllBattleStats()
 {

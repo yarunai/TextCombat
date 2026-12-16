@@ -124,4 +124,5 @@ public:
     void ShowMessageAndGoto(const std::string& msg, BattleState nextState);
     void ShowMessagesAndGoto(const std::vector<std::string>& msgs, BattleState nextState);
     void AdvanceTurnWithMessage(const std::string& msg);
+    void AdvanceTurnWithMessages(const std::vector<std::string>& msgs);
 };

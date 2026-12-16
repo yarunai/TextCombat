@@ -46,6 +46,10 @@ std::string UIText::GetFullDrawText()
 
 void UIText::AddMessage(std::string text)
 {
+	if (!text.ends_with(" Бе"))
+	{
+		text += " Бе";
+	}
 	messageQueue.push_back(SJISToWideChar(text));
 	isActive = true;
 }
@@ -54,6 +58,10 @@ void UIText::AddMessages(std::vector<std::string> texts)
 {
 	for (int i = 0;i < texts.size();i++)
 	{
+		if (!texts[i].ends_with(" Бе"))
+		{
+			texts[i] += " Бе";
+		}
 		messageQueue.push_back(SJISToWideChar(texts[i]));
 	}
 	isActive = true;
