@@ -120,9 +120,10 @@ public:
     bool GetIsCurrentBattleBoss() const { return isCurrentBattleBoss; }
     ResultType GetResultType() { return currentResult; }
     bool GetIsFinished() const { return isBattleFinished; }
-    void UseItemAction(std::vector<Character*>& targetList, int itemIndex);
+    void UseItemAction(Character& actor, std::vector<Character*>& targetList, const ItemData& item);
     void ShowMessageAndGoto(const std::string& msg, BattleState nextState);
     void ShowMessagesAndGoto(const std::vector<std::string>& msgs, BattleState nextState);
     void AdvanceTurnWithMessage(const std::string& msg);
     void AdvanceTurnWithMessages(const std::vector<std::string>& msgs);
+    void ChangeState(BattleState nextState);
 };

@@ -1,37 +1,9 @@
 #pragma once
-#include"Items.h"
-#include<string>
-#include<vector>
-#include<map>
-
-enum class SpellType
-{//魔法のタイプ
-	Attack,
-	Heal,
-	Buff,
-	Debuff,
-	None
-};
-
-enum class TargetRange
-{
-	Single,
-	All,
-	None
-};
-
-struct MagicSpell
-{
-	std::string name;
-	int mpCost;
-	int basePower;
-	SpellType type;
-	TargetRange range;
-	StatType targetStat;
-	int buffLastTurn;
-
-	bool empty() const { return name.empty(); }
-};
+#include <string>
+#include <vector>
+#include <map>
+#include "spells.h"
+#include "ItemDatabase.h"
 
 //ステータス名の翻訳関数
 inline std::string GetStatName(StatType type)
@@ -74,6 +46,9 @@ protected:
 
 	std::vector<MagicSpell> magicSpells;
 	std::vector<StatusEffect> activeBuffs;
+	//そのキャラだけが持っている個人アイテムリスト
+	std::vector<InventoryItem> personalItems;
+
 public:
 	//敵ランダム選ぶとき名前を書き換える関係上publicに移動
 	std::string name;
@@ -135,4 +110,8 @@ public:
 	void RestoreStatsAfterBattle();
 
 	void ClampHPMP();
+	std::vector<InventoryItem>& GetPersonalItems() { return personalItems; };
+	void AddItem(std::string newItemName, int amount);
+
+	ItemUseResult GetResultUseItem(const ItemData& item, std::vector<Character*>& targetList);
 };

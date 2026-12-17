@@ -8,8 +8,8 @@ EnemyActionHandler& EnemyActionHandler::AddAction(const ActionsInOnce& action)
 
 std::vector<std::string> EnemyActionHandler::ExecuteAction()
 {
-	std::vector<std::string> result;
-	std::string msg;
+	std::vector<std::string> msgs;
+
 	for (auto& action : m_action)
 	{
 		auto& actor = action.actor;
@@ -19,53 +19,50 @@ std::vector<std::string> EnemyActionHandler::ExecuteAction()
 				for (const auto& target : action.targets)
 				{
 					//targetの中身はポインタ
-					msg = actor->GetName() + "の" + ActionToString(action.action) + target->GetName() + "に" + std::to_string((*action.actor).Attack(*target)) + "のダメージ！";
+					msgs.push_back(actor->GetName() + "の" + ActionToString(action.action) + target->GetName() + "に" + std::to_string((*action.actor).Attack(*target)) + "のダメージ！");
 					if (target->IsDead())
 					{
-						msg += "\n" + target->GetName() + "は死んでしまった！ ▼";
+						msgs.push_back(target->GetName() + "は死んでしまった！ ▼");
 					}
-					result.push_back(msg);
 				}
 				break;
 
 			case Action::Magic:
 				if (action.spell.empty() || actor->GetMP() < action.spell.mpCost)
 				{
-					msg = actor->GetName() + "は魔法の発動に失敗した！";
-					result.push_back(msg);
+					msgs.push_back(actor->GetName() + "は魔法の発動に失敗した！");
 				}
 				else
 				{
 					bool isConsumeMP = true;
+					msgs.push_back(actor->GetName() + "の" + action.spell.name + "！");
 					for (const auto& target : action.targets)
 					{
 						int actualAmount = actor->CastMagic(*target, action.spell, isConsumeMP);
 						std::string actorName = actor->GetName();
 						std::string targetName = target->GetName();
-						msg = actorName + "の" + action.spell.name + "！\n";
 						switch (action.spell.type)
 						{
 							case SpellType::Attack:
-								msg += targetName + "に" + std::to_string(actualAmount) + "のダメージ！";
+								msgs.push_back(targetName + "に" + std::to_string(actualAmount) + "のダメージ！");
 								if (target->IsDead())
 								{
-									msg += "\n" + target->GetName() + "は死んでしまった！ ▼";
+									msgs.push_back(target->GetName() + "は死んでしまった！ ▼");
 								}
 								break;
 
 							case SpellType::Heal:
-								msg += targetName + "のHPが" + std::to_string(actualAmount) + "回復した！";
+								msgs.push_back(targetName + "のHPが" + std::to_string(actualAmount) + "回復した！");
 								break;
 
 							case SpellType::Buff:
-								msg += targetName + "の" + StatTypeToString(action.spell) + "が" + std::to_string(actualAmount) + "上昇した！";
+								msgs.push_back(targetName + "の" + StatTypeToString(action.spell) + "が" + std::to_string(actualAmount) + "上昇した！");
 								break;
 
 							case SpellType::Debuff:
-								msg += targetName + "の" + StatTypeToString(action.spell) + "が" + std::to_string(actualAmount) + "減少した！";
+								msgs.push_back(targetName + "の" + StatTypeToString(action.spell) + "が" + std::to_string(actualAmount) + "減少した！");
 								break;
 						}
-						result.push_back(msg);
 						isConsumeMP = false;
 					}
 				}
@@ -73,14 +70,19 @@ std::vector<std::string> EnemyActionHandler::ExecuteAction()
 
 			case Action::Defend:
 				action.actor->StartDefending();
-				msg = action.actor->GetName() + "は防御の姿勢を取った！";
-				result.push_back(msg);
+				msgs.push_back(action.actor->GetName() + "は防御の姿勢を取った！");
 				break;
 
 			case Action::Item:
+				auto useResult = actor->GetResultUseItem(action.item, action.targets);
+				msgs.push_back(action.actor->GetName() + "は" + action.item.name + "を使った！");
+				for(const auto& msg : useResult.effectText)
+				{
+					msgs.push_back(msg);
+				}
 				break;
 		}
 	}
 	m_action.clear();
-	return result;
+	return msgs;
 }

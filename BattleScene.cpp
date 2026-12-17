@@ -200,10 +200,8 @@ void BattleScene::Update()
 						}
 						else
 						{
-							guideText.Clear();
-							guideText.AddMessage("使う魔法を選んでください");
 							selectedMagicIndex = 0;//ステート切り替え直前でカーソル位置初期化
-							currentState = BattleState::MagicSelect;
+							ChangeState(BattleState::MagicSelect);
 						}
 						break;
 					}
@@ -218,9 +216,7 @@ void BattleScene::Update()
 							targetIndex = candidates[0];
 						}
 
-						guideText.Clear();
-						guideText.AddMessage("対象を選んでください");
-						currentState = BattleState::TargetSelect;
+						ChangeState(BattleState::TargetSelect);
 						break;
 					}
 
@@ -234,10 +230,8 @@ void BattleScene::Update()
 						}
 						else
 						{
-							guideText.Clear();
-							guideText.AddMessage("使うアイテムを選んでください");
 							selectedItemIndex = 0;
-							currentState = BattleState::ItemSelect;
+							ChangeState(BattleState::ItemSelect);
 						}
 						break;
 					}
@@ -311,9 +305,7 @@ void BattleScene::Update()
 						targetIndex = candidates[0];
 					}
 
-					guideText.Clear();
-					guideText.AddMessage("対象を選んでください");
-					currentState = BattleState::TargetSelect;
+					ChangeState(BattleState::TargetSelect);
 				}
 				else if (spells[selectedMagicIndex].range == TargetRange::All)
 				{//全体対象なら
@@ -436,9 +428,7 @@ void BattleScene::Update()
 
 			if (CheckHitKey(KEY_INPUT_X) && !lastKeyInput)
 			{
-				guideText.Clear();
-				guideText.AddMessage(gameData->party[activePlayerIndex].GetName() + "はどう行動する？");
-				currentState = BattleState::PlayerTurn;
+				ChangeState(BattleState::PlayerTurn);
 			}
 			break;
 		}
@@ -463,9 +453,7 @@ void BattleScene::Update()
 			}
 			if (CheckHitKey(KEY_INPUT_X) && !lastKeyInput)
 			{
-				guideText.Clear();
-				guideText.AddMessage(gameData->party[activePlayerIndex].GetName() + "はどう行動する？");
-				currentState = BattleState::PlayerTurn;
+				ChangeState(BattleState::PlayerTurn);
 			}
 
 			if (CheckHitKey(KEY_INPUT_RETURN) && !lastKeyInput)
@@ -506,9 +494,7 @@ void BattleScene::Update()
 						}
 						targetIndex = candidates[0];
 
-						guideText.Clear();
-						guideText.AddMessage("対象を選んでください");
-						currentState = BattleState::TargetSelect;
+						ChangeState(BattleState::TargetSelect);	
 						break;
 					}
 
@@ -538,7 +524,7 @@ void BattleScene::Update()
 							}
 						}
 
-						UseItemAction(targetList, selectedItemIndex);
+						UseItemAction(gameData->party[activePlayerIndex], targetList, selectedItem);
 						break;
 					}
 				}
@@ -657,7 +643,9 @@ void BattleScene::Update()
 						}
 
 						// ★ ここでも1行呼ぶだけ！
-						UseItemAction(targetList, selectedItemIndex);
+						
+						UseItemAction(gameData->party[activePlayerIndex], targetList, currentItem);
+						lastKeyInput = CheckHitKeyAll();
 						return;
 					}
 				}
@@ -677,21 +665,15 @@ void BattleScene::Update()
 			{
 				if (selectedCommand == CommandType::Magic)
 				{
-					currentState = BattleState::MagicSelect;
-					guideText.Clear();
-					guideText.AddMessage("使う魔法を選んでください");
+					ChangeState(BattleState::MagicSelect);
 				}
 				else if (selectedCommand == CommandType::Item)
 				{
-					currentState = BattleState::ItemSelect;
-					guideText.Clear();
-					guideText.AddMessage("使うアイテムを選んでください");
+					ChangeState(BattleState::ItemSelect);
 				}
 				else
 				{
-					guideText.Clear();
-					guideText.AddMessage(gameData->party[activePlayerIndex].GetName() + "はどう行動する？");
-					currentState = BattleState::PlayerTurn;
+					ChangeState(BattleState::PlayerTurn);
 				}
 			}
 			break;
@@ -844,9 +826,7 @@ void BattleScene::Update()
 				activePlayerIndex = currentActor.index;//誰のターンかセット
 				gameData->party[activePlayerIndex].UpdateBuffs();//ここで今から動く味方のバフを更新する
 				commandCursorIndex = 0;//ステートが代わる直前に0に初期化
-				guideText.Clear();
-				guideText.AddMessage(gameData->party[activePlayerIndex].GetName() + "はどう行動する？");
-				currentState = BattleState::PlayerTurn;
+				ChangeState(BattleState::PlayerTurn);
 			}
 			else
 			{//次に行動するのが敵陣営なら
@@ -1095,13 +1075,11 @@ void BattleScene::GenerateRandomEnemies(const std::vector<Enemy>& pool, int spaw
 		});
 }
 
-void BattleScene::UseItemAction(std::vector<Character*>& targetList, int itemIndex)
+void BattleScene::UseItemAction(Character& actor, std::vector<Character*>& targetList, const ItemData& item)
 {
-	std::string itemName = gameData->party[activePlayerIndex].GetPersonalItems()[itemIndex].name;
-	ItemUseResult result = UseItem(targetList, gameData->party[activePlayerIndex].GetPersonalItems(), itemIndex);
-
+	auto result = actor.GetResultUseItem(item, targetList);
 	std::vector<std::string> msgs;
-	msgs.push_back(itemName + "を使った！");
+	msgs.push_back(item.name + "を使った！");
 
 	if (result.isConsumed)
 	{
@@ -1118,7 +1096,7 @@ void BattleScene::UseItemAction(std::vector<Character*>& targetList, int itemInd
 		{
 			msgs.push_back(result.effectText[0]);
 		}
-		ShowMessagesAndGoto(msgs, BattleState::PlayerTurn);
+		ChangeState(BattleState::PlayerTurn);
 	}
 }
 
@@ -1173,4 +1151,31 @@ std::vector<int> BattleScene::GetTargetIndices(bool targetPlayerParty, bool targ
 		}
 	}
 	return list;
+}
+
+void BattleScene::ChangeState(BattleState next)
+{
+	guideText.Clear();
+	switch (next)
+	{
+		case BattleState::PlayerTurn:
+			guideText.AddMessage(gameData->party[activePlayerIndex].GetName() + "はどう行動する？");
+			break;
+
+		case BattleState::MagicSelect:
+			guideText.AddMessage("使う魔法を選んでください");
+			break;
+
+		case BattleState::ItemSelect:
+			guideText.AddMessage("使うアイテムを選んでください");
+			break;
+
+		case BattleState::TargetSelect:
+			guideText.AddMessage("対象を選んでください");
+			break;
+
+		default:
+			break;
+	}
+	currentState = next;
 }

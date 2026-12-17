@@ -1,5 +1,7 @@
 #include "Character.h"
 #include "Items.h"
+#include "ItemHandler.h"
+#include <algorithm>
 
 // コンストラクタの実装
 // （:の後に書くと生まれた瞬間処理が行なわれる）
@@ -63,7 +65,7 @@ int Character::GetStat(StatType type) const
 	{
 		totalBuff = minBuffLimit;
 	}
-	return std::max(1, baseValue + totalBuff);
+	return (std::max)(1, baseValue + totalBuff);
 }
 int Character::GetHP() const
 {
@@ -289,4 +291,47 @@ void Character::ClampHPMP()
 {
 	if (hp > GetMaxHP()) hp = GetMaxHP();
 	if (mp > GetMaxMP()) mp = GetMaxMP();
+}
+
+void Character::AddItem(std::string newItemName, int amount)
+{
+	for (InventoryItem& item : personalItems)
+	{
+		//find()は部分一致　==は完全一致
+		if (item.name == newItemName)
+		{
+			item.quantity += amount;
+			//breakはforとかのループを抜ける、returnは関数を終わらせる
+			return;
+		}
+	}
+
+	//既にあるアイテムなら追加するっていうif文を抜けてもreturnされてないという事は
+	//新規追加するという事
+	InventoryItem newItem = { newItemName,amount };
+	personalItems.push_back(newItem);
+}
+
+ItemUseResult Character::GetResultUseItem(const ItemData& item, std::vector<Character*>& targetList)
+{
+	ItemUseResult result;
+	int itemIndex = -1;
+	const auto& items = GetPersonalItems();
+	for (int i = 0; i < items.size(); i++)
+	{
+		if (items[i].name == item.name)
+		{
+			itemIndex = i;
+			break;
+		}
+	}
+	if (itemIndex == -1)
+	{
+		 result.effectText = { "そのアイテムを持っていません！" };
+	}
+	else
+	{
+		result = UseItem(targetList, GetPersonalItems(), itemIndex);
+	}
+	return result;
 }

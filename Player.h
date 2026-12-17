@@ -15,8 +15,6 @@ public:
 
     int GetPredictedStat(StatType type, const Equipment& newEquip) const;
     void ChangeEquipment(int equipType, std::string newWeaponName, std::vector<std::string>& weaponInventory);
-    std::vector<InventoryItem>& GetPersonalItems() { return personalItems; };
-    void AddItem(std::string newItemName, int amount);
     bool IsSellItem(std::string sellItemName, int amount);
     void AddExp(int amount) { currentExp += amount; }
     void AddLevel() { currentLevel++; }
@@ -27,8 +25,6 @@ public:
 
     //装備とかのリセット関数
 private:
-    //そのキャラだけが持っている個人アイテムリスト
-    std::vector<InventoryItem> personalItems;
     //経験値レベル
     int currentExp;
     int currentLevel;

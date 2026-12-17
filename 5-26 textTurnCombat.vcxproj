@@ -184,6 +184,7 @@
     <ClInclude Include="ResultScene.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SpellDatabase.h" />
+    <ClInclude Include="spells.h" />
     <ClInclude Include="TItleScene.h" />
     <ClInclude Include="UIManager.h" />
     <ClInclude Include="Utils.h" />

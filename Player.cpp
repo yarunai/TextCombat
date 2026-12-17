@@ -109,24 +109,6 @@ void Player::ChangeEquipment(int equipType, std::string newEquipName, std::vecto
 	}
 }
 
-void Player::AddItem(std::string newItemName, int amount)
-{
-	for (InventoryItem& item : personalItems)
-	{
-		//find()は部分一致　==は完全一致
-		if (item.name == newItemName)
-		{
-			item.quantity += amount;
-			//breakはforとかのループを抜ける、returnは関数を終わらせる
-			return;
-		}
-	}
-
-	//既にあるアイテムなら追加するっていうif文を抜けてもreturnされてないという事は
-	//新規追加するという事
-	InventoryItem newItem = { newItemName,amount };
-	personalItems.push_back(newItem);
-}
 
 bool Player::IsSellItem(std::string sellItemName, int amount)
 {

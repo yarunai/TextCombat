@@ -117,11 +117,10 @@ ItemUseResult ExecuteItemEffect(std::vector<Character*>& targets, const ItemData
 					result.effectText.push_back("戦場の全員のステータスが入れ替わった！ ▼");
 					break;
 				}
-
-				result.isRuleHacked = true;
-				result.isConsumed = true;
-				break;
 			}
+			result.isRuleHacked = true;
+			result.isConsumed = true;
+			break;
 		}
 	}
 	return result;
