@@ -685,18 +685,18 @@ void BattleScene::Update()
 			Enemy& activeEnemy = enemies[activeEnemyIndex];
 
 			//②プレイヤー側のターゲット候補を抽出
-			auto candidates = GetTargetIndices(true, false);
-			if (candidates.empty())
+			auto playerCandidates = GetTargetIndices(true, false);
+			if (playerCandidates.empty())
 			{
 				//プレイヤーが全員死んでたら
 				currentState = BattleState::CheckAlive;
 				break;
 			}
+			auto enemyCandidates = GetTargetIndices(false, false);
+			
+
 			//③生きてる連中からターゲットを選択
 			//先に攻撃を選ぶ?
-			int targetIdx = candidates[GetRand(candidates.size() - 1)];
-			std::vector<Character*> targetPlayer = { &gameData->party[targetIdx] };
-
 			ActionsInOnce aio = { .actor = &activeEnemy, .targets = targetPlayer, .action = Action::Attack };
 			//実際の攻撃処理&メッセージ詰め込み
 			std::vector<std::string> msg = EnemyActionHandler()
