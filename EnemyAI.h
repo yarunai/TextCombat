@@ -4,5 +4,6 @@
 
 class EnemyAI
 {
-	ActionsInOnce DecideAction(Enemy& actor, std::vector<int>& playerIndices, std::vector<int>& enemyIndices);
+public:
+	ActionsInOnce DecideAction(Enemy& actor, std::vector<Character*>& playerList, std::vector<Character*>& enemyList);
 };

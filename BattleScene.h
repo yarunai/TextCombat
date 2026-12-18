@@ -108,6 +108,7 @@ private:
     void GenerateRandomEnemies(const std::vector<Enemy>& pool, int spawnCount);
     //生きてるor死んでるキャラのインデックス配列
     std::vector<int> GetTargetIndices(bool targetParty, bool targetDead = false);
+    std::vector<Character*> GetTargetCharacters(bool targetParty, bool targetDead = false);
 public:
     BattleScene(GameData* pGameData);
     ~BattleScene() override;

@@ -4,6 +4,7 @@
 #include "PlayerLevelDatabase.h"
 #include "ItemHandler.h"
 #include "EnemyActionHandler.h"
+#include "EnemyAI.h"
 #include <DxLib.h>
 #include <algorithm>
 #include <iterator>
@@ -685,19 +686,19 @@ void BattleScene::Update()
 			Enemy& activeEnemy = enemies[activeEnemyIndex];
 
 			//②プレイヤー側のターゲット候補を抽出
-			auto playerCandidates = GetTargetIndices(true, false);
+			auto playerCandidates = GetTargetCharacters(true, false);
 			if (playerCandidates.empty())
 			{
 				//プレイヤーが全員死んでたら
 				currentState = BattleState::CheckAlive;
 				break;
 			}
-			auto enemyCandidates = GetTargetIndices(false, false);
+			auto enemyCandidates = GetTargetCharacters(false, false);
 			
-
+			EnemyAI a;
 			//③生きてる連中からターゲットを選択
 			//先に攻撃を選ぶ?
-			ActionsInOnce aio = { .actor = &activeEnemy, .targets = targetPlayer, .action = Action::Attack };
+			ActionsInOnce aio = a.DecideAction(activeEnemy, playerCandidates, enemyCandidates);
 			//実際の攻撃処理&メッセージ詰め込み
 			std::vector<std::string> msg = EnemyActionHandler()
 				.AddAction(aio)
@@ -1148,6 +1149,27 @@ std::vector<int> BattleScene::GetTargetIndices(bool targetPlayerParty, bool targ
 			{
 				list.push_back(i);
 			}
+		}
+	}
+	return list;
+}
+
+std::vector<Character*> BattleScene::GetTargetCharacters(bool targetParty, bool targetDead)
+{
+	std::vector<Character*> list;
+	auto result = GetTargetIndices(targetParty, targetDead);
+	if (targetParty)
+	{
+		for (auto& c : result)
+		{
+			list.push_back(&gameData->party[c]);
+		}
+	}
+	else
+	{
+		for (auto& c : result)
+		{
+			list.push_back(&enemies[c]);
 		}
 	}
 	return list;
