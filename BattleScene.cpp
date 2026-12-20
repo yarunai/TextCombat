@@ -4,7 +4,6 @@
 #include "PlayerLevelDatabase.h"
 #include "ItemHandler.h"
 #include "EnemyActionHandler.h"
-#include "EnemyAI.h"
 #include <DxLib.h>
 #include <algorithm>
 #include <iterator>
@@ -104,7 +103,8 @@ void BattleScene::Initialize()
 				//ボス戦かどうかをメモっておく
 				isCurrentBattleBoss = true;
 
-				enemies.push_back(EnemyDatabase::Get("大魔王"));
+				Enemy boss = EnemyDatabase::Get("大魔王");
+				enemies.push_back ({ boss, CreateEnemyAI(boss.GetAIType()) });
 				gameData->isBossBattle = false;//ボス戦に入ったらフラグをfalseに
 			}
 			else
@@ -130,9 +130,9 @@ BattleScene::~BattleScene() {}//デストラクタ
 
 void BattleScene::Update()
 {
-	for (Enemy& enemy : enemies)
+	for (auto& enemy : enemies)
 	{//enemyのflashTimerを直接書き換えるため参照渡し
-		enemy.UpdateFlashTimer();
+		enemy.enemy.UpdateFlashTimer();
 	}
 
 	std::string startMsg;
@@ -143,7 +143,7 @@ void BattleScene::Update()
 			turnOrder.clear();    //行動順の配列を空っぽに
 			currentTurnIndex = 0; //順番を最初に戻す
 
-			startMsg = enemies[0].GetName() +
+			startMsg = enemies[0].enemy.GetName() +
 				(enemies.size() == 1 ? std::string("が現れた！") : std::string("たちが現れた！"));
 
 			ShowMessageAndGoto(startMsg, BattleState::CheckAlive);
@@ -325,7 +325,7 @@ void BattleScene::Update()
 
 							for (int i : GetTargetIndices(isTargetingParty, false))
 							{
-								int actualamount = gameData->party[activePlayerIndex].CastMagic(enemies[i], usedSpell, isFirstHit);
+								int actualamount = gameData->party[activePlayerIndex].CastMagic(enemies[i].enemy, usedSpell, isFirstHit);
 								if (actualamount == -1)
 								{
 									msg += "しかしMPが足りないようだ...\n";
@@ -333,12 +333,12 @@ void BattleScene::Update()
 								}
 								else
 								{
-									msg += enemies[i].GetName() + "に" + std::to_string(actualamount) + "のダメージ！\n";
+									msg += enemies[i].enemy.GetName() + "に" + std::to_string(actualamount) + "のダメージ！\n";
 									isFirstHit = false;//二体目以降はfalseにしてmp消費無しに
 
-									if (enemies[i].IsDead())
+									if (enemies[i].enemy.IsDead())
 									{
-										msg += enemies[i].GetName() + "を倒した！\n";
+										msg += enemies[i].enemy.GetName() + "を倒した！\n";
 									}
 								}
 							}
@@ -402,9 +402,9 @@ void BattleScene::Update()
 
 							for (int i = 0;i < enemies.size();++i)
 							{
-								if (!enemies[i].IsDead())
+								if (!enemies[i].enemy.IsDead())
 								{
-									int actualAmount = gameData->party[activePlayerIndex].CastMagic(enemies[i], usedSpell, isFirstHit);
+									int actualAmount = gameData->party[activePlayerIndex].CastMagic(enemies[i].enemy, usedSpell, isFirstHit);
 									if (actualAmount == -1)
 									{
 										msg += "しかしMPが足りないようだ...\n";
@@ -412,7 +412,7 @@ void BattleScene::Update()
 									}
 									else
 									{
-										msg += enemies[i].GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "減少した！\n";
+										msg += enemies[i].enemy.GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "減少した！\n";
 										isFirstHit = false;
 									}
 								}
@@ -511,9 +511,9 @@ void BattleScene::Update()
 							{
 								if (!player.IsDead()) targetList.push_back(&player);
 							}
-							for (Character& enemy : enemies)
+							for (auto& enemy : enemies)
 							{
-								if (!enemy.IsDead()) targetList.push_back(&enemy);
+								if (!enemy.enemy.IsDead()) targetList.push_back(&enemy.enemy);
 							}
 						}
 						else
@@ -561,11 +561,11 @@ void BattleScene::Update()
 				{
 					case CommandType::Attack:
 					{
-						int actualDamage = gameData->party[activePlayerIndex].Attack(enemies[targetIndex]);//ここで基礎攻撃力とバフ量の累計を出す
+						int actualDamage = gameData->party[activePlayerIndex].Attack(enemies[targetIndex].enemy);//ここで基礎攻撃力とバフ量の累計を出す
 
 						messageManager.Clear();
 						msg += gameData->party[activePlayerIndex].GetName() + "の攻撃!" +
-							enemies[targetIndex].GetName() + ("に") +
+							enemies[targetIndex].enemy.GetName() + ("に") +
 							std::to_string(actualDamage) + "のダメージ！";
 						break;
 					}
@@ -586,7 +586,7 @@ void BattleScene::Update()
 						}
 						else
 						{
-							actualAmount = gameData->party[activePlayerIndex].CastMagic(enemies[targetIndex], usedSpell);
+							actualAmount = gameData->party[activePlayerIndex].CastMagic(enemies[targetIndex].enemy, usedSpell);
 						}
 
 						messageManager.Clear();
@@ -606,7 +606,7 @@ void BattleScene::Update()
 							switch (usedSpell.type)
 							{
 								case SpellType::Attack:
-									msg += enemies[targetIndex].GetName() + "に" + std::to_string(actualAmount) + "のダメージ！";
+									msg += enemies[targetIndex].enemy.GetName() + "に" + std::to_string(actualAmount) + "のダメージ！";
 									break;
 
 								case SpellType::Heal:
@@ -618,7 +618,7 @@ void BattleScene::Update()
 									break;
 
 								case SpellType::Debuff:
-									msg += enemies[targetIndex].GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "減少した！";
+									msg += enemies[targetIndex].enemy.GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "減少した！";
 									break;
 							}
 						}
@@ -640,7 +640,7 @@ void BattleScene::Update()
 						}
 						else
 						{
-							targetList.push_back(&enemies[targetIndex]);
+							targetList.push_back(&enemies[targetIndex].enemy);
 						}
 
 						// ★ ここでも1行呼ぶだけ！
@@ -652,9 +652,9 @@ void BattleScene::Update()
 				}
 
 				//敵をターゲットしているかつその敵が死んだときだけ文章を付け足す
-				if (!isTargetingParty && enemies[targetIndex].IsDead())
+				if (!isTargetingParty && enemies[targetIndex].enemy.IsDead())
 				{
-					msg += "\n" + enemies[targetIndex].GetName() + "を倒した！";
+					msg += "\n" + enemies[targetIndex].enemy.GetName() + "を倒した！";
 				}
 
 				msg += "";
@@ -683,7 +683,7 @@ void BattleScene::Update()
 		case BattleState::EnemyTurn://敵のターン、攻撃だけ
 		{
 			//①行動しているEnemyは誰か?
-			Enemy& activeEnemy = enemies[activeEnemyIndex];
+			Enemy& activeEnemy = enemies[activeEnemyIndex].enemy;
 
 			//②プレイヤー側のターゲット候補を抽出
 			auto playerCandidates = GetTargetCharacters(true, false);
@@ -695,10 +695,9 @@ void BattleScene::Update()
 			}
 			auto enemyCandidates = GetTargetCharacters(false, false);
 			
-			EnemyAI a;
+			auto aio = enemies[activeEnemyIndex].ai->DecideAction(activeEnemy, playerCandidates, enemyCandidates);
 			//③生きてる連中からターゲットを選択
 			//先に攻撃を選ぶ?
-			ActionsInOnce aio = a.DecideAction(activeEnemy, playerCandidates, enemyCandidates);
 			//実際の攻撃処理&メッセージ詰め込み
 			std::vector<std::string> msg = EnemyActionHandler()
 				.AddAction(aio)
@@ -721,7 +720,7 @@ void BattleScene::Update()
 				}
 
 				messageManager.Clear();
-				currentState = nextStateAfterMessage;
+				ChangeState(nextStateAfterMessage);
 			}
 			break;
 		}
@@ -743,17 +742,17 @@ void BattleScene::Update()
 				int earnedGold = 0;//今回の戦闘で稼いだお金
 
 				//参照にすることでコピーを作らず軽く！！！
-				for (const Enemy& enemy : enemies)
+				for (const auto& enemy : enemies)
 				{
-					earnedGold += enemy.GetDropGold();
+					earnedGold += enemy.enemy.GetDropGold();
 				}
 				//合計金額をプレイヤー所持金に入れる
 				gameData->gold += earnedGold;
 
 				int earnedExp = 0;//今回の戦闘で稼いだ経験値
-				for (const Enemy& enemy : enemies)
+				for (const auto& enemy : enemies)
 				{
-					earnedExp += enemy.GetDropExp();
+					earnedExp += enemy.enemy.GetDropExp();
 				}
 
 				std::vector<std::string> victoryMsgs;
@@ -792,7 +791,7 @@ void BattleScene::Update()
 
 				for (int i : GetTargetIndices(false, false))
 				{
-					turnOrder.push_back({ CharacterType::Enemy, i, enemies[i].GetStat(StatType::Speed) });
+					turnOrder.push_back({ CharacterType::Enemy, i, enemies[i].enemy.GetStat(StatType::Speed) });
 				}
 
 				//std::sortを使ってspeedが高い順に並び変え
@@ -814,7 +813,7 @@ void BattleScene::Update()
 				currentState = BattleState::CheckAlive;//もう一度判定
 				break;
 			}
-			if (currentActor.type == CharacterType::Enemy && enemies[currentActor.index].IsDead())
+			if (currentActor.type == CharacterType::Enemy && enemies[currentActor.index].enemy.IsDead())
 			{
 				currentTurnIndex++;
 				currentState = BattleState::CheckAlive;//もう一度判定
@@ -834,7 +833,7 @@ void BattleScene::Update()
 				activeEnemyIndex = currentActor.index;
 
 				currentState = BattleState::EnemyTurn;
-				enemies[activeEnemyIndex].UpdateBuffs();//次に動く敵のバフを更新
+				enemies[activeEnemyIndex].enemy.UpdateBuffs();//次に動く敵のバフを更新
 			}
 		}
 		break;
@@ -886,9 +885,9 @@ void BattleScene::Draw()
 	int boxLeft = 40;
 	int boxWidth = windowWidth - boxLeft * 2;
 
-	for (Enemy& enemy : enemies)
+	for (auto& enemy : enemies)
 	{
-		if (!enemy.IsDead())
+		if (!enemy.enemy.IsDead())
 		{//enemyが生きているなら
 			//区切り幅 = ボックスの幅/(敵の総数+1)
 			int stepWidth = boxWidth / (enemies.size() + 1);
@@ -900,8 +899,8 @@ void BattleScene::Draw()
 			//完全に中央ぞろえにするため画像の幅の半分を引く
 			//つまりこのdrawXは描画したい画像の左端
 			drawX -= 90;
-			int imgHandle = enemyImages[enemy.GetBaseName()];
-			if (enemy.GetFlashTimer() == 0 || (enemy.GetFlashTimer() / 5) % 2 == 0)
+			int imgHandle = enemyImages[enemy.enemy.GetBaseName()];
+			if (enemy.enemy.GetFlashTimer() == 0 || (enemy.enemy.GetFlashTimer() / 5) % 2 == 0)
 			{//タイマーがゼロ(通常時)、あるいは
 				//DxLibは通常1秒間に60回（60フレーム）画面を更新します。
 				//タイマーは100からスタートして1ずつ減っていくので、これを 5 で割ると、
@@ -930,13 +929,13 @@ void BattleScene::Draw()
 	}
 
 	yOffset = 20;
-	for (Enemy& enemy : enemies)
+	for (auto& enemy : enemies)
 	{//敵のHPはデバッグ用に出してるだけなので後で消す
 		DrawFormatString(500, yOffset, GetColor(255, 255, 255), "%s HP : %d / %d  攻撃: %d 防御:%d 素早さ:%d",
-			enemy.GetName().c_str(), enemy.GetHP(), enemy.GetMaxHP(), enemy.GetStat(StatType::Attack), enemy.GetStat(StatType::Defense), enemy.GetStat(StatType::Speed));
+			enemy.enemy.GetName().c_str(), enemy.enemy.GetHP(), enemy.enemy.GetMaxHP(), enemy.enemy.GetStat(StatType::Attack), enemy.enemy.GetStat(StatType::Defense), enemy.enemy.GetStat(StatType::Speed));
 		yOffset += 20;
 		DrawFormatString(500, yOffset, GetColor(255, 255, 255), "          MP : %d / %d  ",
-			enemy.GetMP(), enemy.GetMaxMP());
+			enemy.enemy.GetMP(), enemy.enemy.GetMaxMP());
 
 		yOffset += 20;
 	}
@@ -1003,7 +1002,7 @@ void BattleScene::Draw()
 			int y = 450;
 			for (int idx : GetTargetIndices(isTargetingParty, selectDead))
 			{
-				std::string name = isTargetingParty ? gameData->party[idx].GetName() : enemies[idx].GetName();
+				std::string name = isTargetingParty ? gameData->party[idx].GetName() : enemies[idx].enemy.GetName();
 				std::string text = (idx == targetIndex ? "> " : "  ") + name;
 				DrawString(x, y, text.c_str(), GetColor(255, 255, 255));
 				y += 20;
@@ -1058,7 +1057,7 @@ void BattleScene::GenerateRandomEnemies(const std::vector<Enemy>& pool, int spaw
 		for (int j = 0;j < enemies.size();j++)
 		{
 			//nposは見つからなかったという意味 それの否定なので見つかったということ
-			if (enemies[j].GetBaseName() == newEnemy.GetBaseName())
+			if (enemies[j].enemy.GetBaseName() == newEnemy.GetBaseName())
 			{
 				count++;
 			}
@@ -1067,12 +1066,12 @@ void BattleScene::GenerateRandomEnemies(const std::vector<Enemy>& pool, int spaw
 		//"A"(ダブルクォーテーション)だと文字のメモリ扱いになる
 		newEnemy.name = newEnemy.GetBaseName() + (char)('A' + count);
 		//完成した敵を配列に追加
-		enemies.push_back(newEnemy);
+		enemies.push_back({ newEnemy, CreateEnemyAI(newEnemy.GetAIType())});
 	}
 
 	//名前順にソートする []は外にある変数を持ち込みたい時に書く
-	std::sort(enemies.begin(), enemies.end(), [](const Enemy& a, const Enemy& b) {
-		return a.name < b.name;
+	std::sort(enemies.begin(), enemies.end(), [](const BattleEnemy& a, const BattleEnemy& b) {
+		return a.enemy.name < b.enemy.name;
 		});
 }
 
@@ -1097,10 +1096,11 @@ void BattleScene::UseItemAction(Character& actor, std::vector<Character*>& targe
 		{
 			msgs.push_back(result.effectText[0]);
 		}
-		ChangeState(BattleState::PlayerTurn);
+		ShowMessagesAndGoto(msgs, BattleState::PlayerTurn);
 	}
 }
 
+//確定でmessageWaitに飛ばし、メッセージを読んでenterを推したらmessagewaitの中でnextStateAfterMessageにメモっといたステートに移動させる
 void BattleScene::ShowMessageAndGoto(const std::string& msg, BattleState nextState)
 {
 	messageManager.Clear();
@@ -1145,7 +1145,7 @@ std::vector<int> BattleScene::GetTargetIndices(bool targetPlayerParty, bool targ
 	{
 		for (int i = 0; i < enemies.size(); i++)
 		{
-			if (enemies[i].IsDead() == targetDead)
+			if (enemies[i].enemy.IsDead() == targetDead)
 			{
 				list.push_back(i);
 			}
@@ -1169,7 +1169,7 @@ std::vector<Character*> BattleScene::GetTargetCharacters(bool targetParty, bool 
 	{
 		for (auto& c : result)
 		{
-			list.push_back(&enemies[c]);
+			list.push_back(&enemies[c].enemy);
 		}
 	}
 	return list;

@@ -4,12 +4,13 @@
 #include "ResultScene.h"
 #include "Player.h"
 #include "Enemy.h"
-#include "GameDefines.h"
 #include "UIManager.h"
 #include "Utils.h"
+#include "EnemyAI.h"
 #include <vector>
 #include <string>
 #include <map>
+#include <memory>
 // 戦闘のステートを定義
 enum class BattleState
 {
@@ -57,6 +58,13 @@ struct CommandInfo
     CommandType type; //ID保管庫
     std::string name; //日本語名保管庫
 };
+
+struct BattleEnemy
+{
+    Enemy enemy;
+    std::unique_ptr<EnemyAI> ai;
+};
+
 class BattleScene : public Scene
 {
 private:
@@ -70,7 +78,7 @@ private:
     //最初の状態は戦闘開始
     BattleState currentState;
 
-    std::vector<Enemy> enemies; //敵たち
+    std::vector<BattleEnemy> enemies; //敵たち
     //敵画像
     int slimeImg;
     int goblinImg;

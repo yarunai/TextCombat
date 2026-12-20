@@ -22,11 +22,21 @@ namespace
 		crit,
 		avd,
 		spells,
+		aiType,
 		Count
 	};
 
 	static std::map<std::string, Enemy> s_enemyDb;
 	static bool s_isLoaded = false;
+
+	AIType ParseAIType(const std::string& s)
+	{
+		if (s == "Random") return AIType::Random;
+		if (s == "RuleBased") return AIType::RuleBased;
+		if (s == "Boss") return AIType::Boss;
+		return AIType::None;
+	}
+
 	void LoadFromCsv(std::map<std::string, Enemy>& targetDb, const std::string& filePath)
 	{
 		//Ä“Ç‚İ‚İ‚É‚àg‚¦‚é‚æ‚¤‚É«‘‚Í‹ó‚É
@@ -53,7 +63,8 @@ namespace
 				std::stoi(Col(CsvCol::pen)),
 				std::stoi(Col(CsvCol::res)),
 				std::stoi(Col(CsvCol::crit)),
-				std::stoi(Col(CsvCol::avd))
+				std::stoi(Col(CsvCol::avd)),
+				ParseAIType(Col(CsvCol::aiType))
 			};
 
 			std::stringstream ss(Col(CsvCol::spells));
