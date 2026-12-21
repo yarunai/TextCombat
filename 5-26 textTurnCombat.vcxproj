@@ -158,6 +158,7 @@
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="PlayerLevelDatabase.cpp" />
     <ClCompile Include="ResultScene.cpp" />
+    <ClCompile Include="RandomAI.cpp" />
     <ClCompile Include="SpellDatabase.cpp" />
     <ClCompile Include="TItleScene.cpp" />
     <ClCompile Include="UIManager.cpp" />
@@ -184,6 +185,7 @@
     <ClInclude Include="Player.h" />
     <ClInclude Include="PlayerLevelDatabase.h" />
     <ClInclude Include="ResultScene.h" />
+    <ClInclude Include="RandomAI.h" />
     <ClInclude Include="Scene.h" />
     <ClInclude Include="SpellDatabase.h" />
     <ClInclude Include="spells.h" />

@@ -1,7 +1,8 @@
 #pragma once
 #include <string>
 #include "GameDefines.h"
-enum class ItemType {
+enum class ItemType
+{
 	None,
 	Heal,
 	Revive,
@@ -10,22 +11,25 @@ enum class ItemType {
 };
 
 //ルールハッキングの具体例
-enum class RuleHackType {
+enum class RuleHackType
+{
 	None,
 	ReverseHealDamage,  //回復ダメージ反転
- 	StatShuffleOnly,    //8ステータスシャッフル
+	StatShuffleOnly,    //8ステータスシャッフル
 	TotalChaosShuffle   //HP/MP含む全シャッフル
 };
 
-enum class ItemRange {
+enum class ItemRange
+{
 	None,
 	Single,
 	Range,
 	All
 };
 
-struct ItemData {
-	std::string name;   
+struct ItemData
+{
+	std::string name;
 	std::string description;
 
 	ItemType type;//アイテムの大分類
@@ -48,7 +52,8 @@ struct ItemData {
 };
 
 //名前と個数
-struct InventoryItem {
+struct InventoryItem
+{
 	std::string name; //名前
 	int quantity;     //個数
 };

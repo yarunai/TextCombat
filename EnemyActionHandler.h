@@ -12,7 +12,7 @@ enum class Action
 	Magic,
 	Item,
 	Defend,
-	None
+	Count
 };
 
 inline std::string ActionToString(const Action& action)
