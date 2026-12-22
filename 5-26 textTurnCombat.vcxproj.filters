@@ -105,6 +105,9 @@
     <ClCompile Include="RandomAI.cpp">
       <Filter>敵AI</Filter>
     </ClCompile>
+    <ClCompile Include="RuleBasedAI.cpp">
+      <Filter>敵AI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils.h">
@@ -186,6 +189,9 @@
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
     <ClInclude Include="RandomAI.h">
+      <Filter>敵AI</Filter>
+    </ClInclude>
+    <ClInclude Include="RuleBasedAI.h">
       <Filter>敵AI</Filter>
     </ClInclude>
   </ItemGroup>
