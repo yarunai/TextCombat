@@ -79,7 +79,63 @@ ActionsInOnce RuleBasedAI::DecideAction(Enemy& actor, std::vector<Character*>& p
 	candidates.push_back({ { .actor = &actor, .targets = { &actor }, .action = Action::Defend }, defaultDefendWeight });
 
 	//② ルールベースで重み調整
-	 
+	for (auto& c : candidates)
+	{
+		for (auto& e : c.action.targets)
+		{
+			switch (c.action.action)
+			{
+				//②-1　攻撃
+				case Action::Attack:
+					for (auto& t : c.action.targets)
+					{
+						if (t->GetHP() <= t->GetMaxHP() / 4)
+						{
+							c.weight += defaultAttackWeight;
+						}
+					}
+					break;
+
+				//②-2　魔法
+				case Action::Magic:
+					switch (c.action.spell.type)
+					{
+						case SpellType::Attack:
+							if (e->GetHP() <= e->GetMaxHP() / 3)
+							{
+								c.weight += defaultMagicWeight;
+							}
+							break;
+
+						case SpellType::Heal:
+							if (e->GetHP() <= e->GetMaxHP() / 2)
+							{
+								c.weight += defaultMagicWeight;
+							}
+
+							if (e->GetHP() == e->GetMaxHP())
+							{
+								c.weight = 0;
+							}
+							break;
+
+						case SpellType::Buff:
+							break;
+
+						case SpellType::Debuff:
+							break;
+					}
+					break;
+
+				//②-3　防御
+				case Action::Defend:
+					break;
+			}
+		}
+
+		//ウェイトが0未満なら0に調整
+		if (c.weight < 0) c.weight = 0;
+	}
 	
 	//③　抽選して行動を返す
 	//　例外の場合は防御を返す
