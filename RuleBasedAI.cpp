@@ -87,12 +87,9 @@ ActionsInOnce RuleBasedAI::DecideAction(Enemy& actor, std::vector<Character*>& p
 			{
 				//‡A-1@UŒ‚
 				case Action::Attack:
-					for (auto& t : c.action.targets)
+					if (e->GetHP() <= e->GetMaxHP() / 4)
 					{
-						if (t->GetHP() <= t->GetMaxHP() / 4)
-						{
-							c.weight += defaultAttackWeight;
-						}
+						c.weight += defaultAttackWeight;
 					}
 					break;
 
