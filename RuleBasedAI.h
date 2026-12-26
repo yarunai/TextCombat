@@ -1,5 +1,6 @@
 #pragma once
 #include "EnemyAI.h"
+#include "AIProfileDatabase.h"
 
 struct ActionCandidate
 {
@@ -10,6 +11,7 @@ struct ActionCandidate
 class RuleBasedAI : public EnemyAI
 {
 public:
+	RuleBasedAI(const AIProfile& aiProfile);
 	ActionsInOnce DecideAction(Enemy& actor, std::vector<Character*>& playerList, std::vector<Character*>& enemyList) override;
 
 private:
@@ -17,5 +19,4 @@ private:
 	int defaultAttackWeight = 20;
 	int defaultMagicWeight = 20;
 	int defaultDefendWeight = 20;
-
 };

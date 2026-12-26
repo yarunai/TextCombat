@@ -16,6 +16,7 @@
 #include "Color.h"
 #include "EquipmentDatabase.h"
 #include "PlayerLevelDatabase.h"
+#include "AIProfileDatabase.h"
 
 //main.cppの仕事はシーン切り替え（タイトル⇔フィールド⇔戦闘⇔結果）
 int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
@@ -112,6 +113,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			EquipDatabase::Reload();
 			PlayerLevelDatabase::Reload();
 			SpellDatabase::Reload();
+			AIProfileDatabase::Reload();
 			OutputDebugStringA("CSVデータをリロードしました！\n");
 		}
 		oldKeyF5 = currentKeyF5;

@@ -10,4 +10,4 @@ public:
 	virtual ActionsInOnce DecideAction(Enemy& actor, std::vector<Character*>& playerList, std::vector<Character*>& enemyList);
 };
 
-std::unique_ptr<EnemyAI> CreateEnemyAI(AIType type);
+std::unique_ptr<EnemyAI> CreateEnemyAI(Enemy& enemy);

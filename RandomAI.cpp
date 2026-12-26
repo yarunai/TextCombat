@@ -1,4 +1,5 @@
 #include "RandomAI.h"
+#include <DxLib.h>
 
 ActionsInOnce RandomAI::DecideAction(Enemy& actor, std::vector<Character*>& playerList, std::vector<Character*>& enemyList)
 {

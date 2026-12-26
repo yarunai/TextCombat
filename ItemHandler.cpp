@@ -2,6 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <random>
+#include <DxLib.h>
 
 //対象をリストで貰う事で、複数でも単体にも対応
 ItemUseResult ExecuteItemEffect(std::vector<Character*>& targets, const ItemData& item)

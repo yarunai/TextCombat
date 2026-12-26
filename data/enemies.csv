@@ -1,5 +1,5 @@
-name,dropGold,dropExp,hp,mp,atk,mgpw,def,spd,pen,res,crit,avd,spells,aiType
-スライム,7,5,30,30,5,5,5,5,0,0,5,5,ファイア,Random
-ゴブリン,5,10,50,15,8,2,4,8,0,0,5,5,フラッマ,RuleBased
-バックベアード,300,50,50,200,15,10,5,10,10,10,10,20,フラッマ,RuleBased
-大魔王,10000,20000,2000,500,20,30,30,10,20,20,30,5,フラッマ,Boss
+name,dropGold,dropExp,hp,mp,atk,mgpw,def,spd,pen,res,crit,avd,spells,aiType,aiProfile
+スライム,7,5,30,30,5,5,5,5,0,0,5,5,ファイア,Random,
+ゴブリン,5,10,50,15,8,2,4,8,0,0,5,5,フラッマ,RuleBased,aggressive
+バックベアード,300,50,50,200,15,10,5,10,10,10,10,20,フラッマ,RuleBased,aggressive
+大魔王,10000,20000,2000,500,20,30,30,10,20,20,30,5,フラッマ,Boss,

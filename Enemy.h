@@ -10,6 +10,7 @@ enum class AIType
 	None,
 };
 
+
 // 敵クラス
 class Enemy : public Character
 {//publicはおやくそく　親が公開しているpublicとかの設定のまま使うよって感じ
@@ -22,10 +23,13 @@ private:
 
 	AIType aiType;
 
+	std::string aiProfile;
+
 public:
 	// コンストラクタの宣言
-	Enemy(std::string name, int dropGold, int dropExp, int hp, int mp, int atk, int mgpw, int def, int spd, int pen = 0, int res = 0, int crit = 5, int avd = 5, AIType aiType = AIType::None);
+	Enemy(std::string name, int dropGold, int dropExp, int hp, int mp, int atk, int mgpw, int def, int spd, int pen = 0, int res = 0, int crit = 5, int avd = 5, AIType aiType = AIType::None, std::string aiProfile = "normal");
 
+	std::string GetAIProfileName() { return aiProfile; }
 	// ゲッター関数とタイマー更新関数の宣言
 	int GetFlashTimer() const;
 	void UpdateFlashTimer();

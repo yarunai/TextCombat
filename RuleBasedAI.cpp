@@ -1,4 +1,12 @@
 #include "RuleBasedAI.h"
+#include <DxLib.h>
+
+RuleBasedAI::RuleBasedAI(const AIProfile& aiProfile)
+{
+	defaultAttackWeight = aiProfile.atkWeight;
+	defaultMagicWeight = aiProfile.magicWeight;
+	defaultDefendWeight = aiProfile.defendWeight;
+}
 
 ActionsInOnce RuleBasedAI::DecideAction(Enemy& actor, std::vector<Character*>& playerList, std::vector<Character*>& enemyList)
 {

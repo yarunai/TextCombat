@@ -99,13 +99,16 @@
     <ClCompile Include="EnemyActionHandler.cpp">
       <Filter>ソース ファイル</Filter>
     </ClCompile>
-    <ClCompile Include="EnemyAI.cpp">
-      <Filter>ソース ファイル</Filter>
-    </ClCompile>
     <ClCompile Include="RandomAI.cpp">
       <Filter>敵AI</Filter>
     </ClCompile>
     <ClCompile Include="RuleBasedAI.cpp">
+      <Filter>敵AI</Filter>
+    </ClCompile>
+    <ClCompile Include="AIProfileDatabase.cpp">
+      <Filter>Databases</Filter>
+    </ClCompile>
+    <ClCompile Include="EnemyAI.cpp">
       <Filter>敵AI</Filter>
     </ClCompile>
   </ItemGroup>
@@ -185,13 +188,16 @@
     <ClInclude Include="spells.h">
       <Filter>ヘッダー ファイル</Filter>
     </ClInclude>
-    <ClInclude Include="EnemyAI.h">
-      <Filter>ヘッダー ファイル</Filter>
-    </ClInclude>
     <ClInclude Include="RandomAI.h">
       <Filter>敵AI</Filter>
     </ClInclude>
     <ClInclude Include="RuleBasedAI.h">
+      <Filter>敵AI</Filter>
+    </ClInclude>
+    <ClInclude Include="AIProfileDatabase.h">
+      <Filter>Databases</Filter>
+    </ClInclude>
+    <ClInclude Include="EnemyAI.h">
       <Filter>敵AI</Filter>
     </ClInclude>
   </ItemGroup>

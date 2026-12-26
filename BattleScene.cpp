@@ -104,7 +104,7 @@ void BattleScene::Initialize()
 				isCurrentBattleBoss = true;
 
 				Enemy boss = EnemyDatabase::Get("大魔王");
-				enemies.push_back ({ boss, CreateEnemyAI(boss.GetAIType()) });
+				enemies.push_back ({ boss, CreateEnemyAI(boss) });
 				gameData->isBossBattle = false;//ボス戦に入ったらフラグをfalseに
 			}
 			else
@@ -1066,7 +1066,7 @@ void BattleScene::GenerateRandomEnemies(const std::vector<Enemy>& pool, int spaw
 		//"A"(ダブルクォーテーション)だと文字のメモリ扱いになる
 		newEnemy.name = newEnemy.GetBaseName() + (char)('A' + count);
 		//完成した敵を配列に追加
-		enemies.push_back({ newEnemy, CreateEnemyAI(newEnemy.GetAIType())});
+		enemies.push_back({ newEnemy, CreateEnemyAI(newEnemy)});
 	}
 
 	//名前順にソートする []は外にある変数を持ち込みたい時に書く

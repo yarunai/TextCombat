@@ -1,0 +1,4 @@
+"name	atkWeight	magicWeight	defendWeight",,,
+"normal	",20,20,20
+aggressive,40,40,5
+defensive,10,10,40

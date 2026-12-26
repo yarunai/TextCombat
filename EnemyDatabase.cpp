@@ -3,6 +3,8 @@
 #include <map>
 #include <sstream>
 #include "FilePath.h"
+#include "SpellDatabase.h"
+#include "AIProfileDatabase.h"
 
 namespace
 {
@@ -23,6 +25,7 @@ namespace
 		avd,
 		spells,
 		aiType,
+		aiProfile,
 		Count
 	};
 
@@ -64,7 +67,8 @@ namespace
 				std::stoi(Col(CsvCol::res)),
 				std::stoi(Col(CsvCol::crit)),
 				std::stoi(Col(CsvCol::avd)),
-				ParseAIType(Col(CsvCol::aiType))
+				ParseAIType(Col(CsvCol::aiType)),
+				Col(CsvCol::aiProfile)
 			};
 
 			std::stringstream ss(Col(CsvCol::spells));
