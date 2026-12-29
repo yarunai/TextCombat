@@ -142,6 +142,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AIProfileDatabase.cpp" />
+    <ClCompile Include="BossAI.cpp" />
     <ClCompile Include="EnemyActionHandler.cpp" />
     <ClCompile Include="EnemyAI.cpp" />
     <ClCompile Include="EnemyDatabase.cpp" />
@@ -169,6 +170,7 @@
   <ItemGroup>
     <ClInclude Include="AIProfileDatabase.h" />
     <ClInclude Include="BattleScene.h" />
+    <ClInclude Include="BossAI.h" />
     <ClInclude Include="Character.h" />
     <ClInclude Include="Color.h" />
     <ClInclude Include="CsvLoader.h" />

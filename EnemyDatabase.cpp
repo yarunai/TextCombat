@@ -96,7 +96,7 @@ namespace EnemyDatabase
 		//«‘“à‚É‘¶İ‚µ‚È‚¢‚È‚ç
 		if (s_enemyDb.count(enemyName) == 0)
 		{
-			return Enemy { "‚È‚µ", 0, 0, 0, 0, 0, 0, 0, 0 };
+			return Enemy { "‘¶İ‚µ‚È‚¢“G", 0, 0, 0, 0, 0, 0, 0, 0 };
 		}
 		return s_enemyDb.at(enemyName);
 	}

@@ -111,6 +111,9 @@
     <ClCompile Include="EnemyAI.cpp">
       <Filter>敵AI</Filter>
     </ClCompile>
+    <ClCompile Include="BossAI.cpp">
+      <Filter>敵AI</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Utils.h">
@@ -198,6 +201,9 @@
       <Filter>Databases</Filter>
     </ClInclude>
     <ClInclude Include="EnemyAI.h">
+      <Filter>敵AI</Filter>
+    </ClInclude>
+    <ClInclude Include="BossAI.h">
       <Filter>敵AI</Filter>
     </ClInclude>
   </ItemGroup>

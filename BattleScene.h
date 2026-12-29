@@ -135,4 +135,5 @@ public:
     void AdvanceTurnWithMessage(const std::string& msg);
     void AdvanceTurnWithMessages(const std::vector<std::string>& msgs);
     void ChangeState(BattleState nextState);
+    void NotifyBattleEvent(const BattleEvent& ev);
 };

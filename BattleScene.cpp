@@ -317,6 +317,9 @@ void BattleScene::Update()
 					messageManager.Clear();
 					bool isFirstHit = true;//最初の対象かどうか
 
+					auto& player = gameData->party[activePlayerIndex];
+					BattleEvent be = { .actor = &player, .action = Action::Magic, .spell = { .name = usedSpell.name, .type = usedSpell.type, .range = usedSpell.range, .targetStat = usedSpell.targetStat }, .targetsAndAmounts = {} };
+
 					switch (usedSpell.type)
 					{
 						case SpellType::Attack:
@@ -325,15 +328,17 @@ void BattleScene::Update()
 
 							for (int i : GetTargetIndices(isTargetingParty, false))
 							{
-								int actualamount = gameData->party[activePlayerIndex].CastMagic(enemies[i].enemy, usedSpell, isFirstHit);
-								if (actualamount == -1)
+								int actualAmount = player.CastMagic(enemies[i].enemy, usedSpell, isFirstHit);
+
+								if (actualAmount == -1)
 								{
 									msg += "しかしMPが足りないようだ...\n";
 									break;
 								}
 								else
 								{
-									msg += enemies[i].enemy.GetName() + "に" + std::to_string(actualamount) + "のダメージ！\n";
+									be.targetsAndAmounts.push_back({ &enemies[i].enemy, actualAmount });
+									msg += enemies[i].enemy.GetName() + "に" + std::to_string(actualAmount) + "のダメージ！\n";
 									isFirstHit = false;//二体目以降はfalseにしてmp消費無しに
 
 									if (enemies[i].enemy.IsDead())
@@ -351,15 +356,16 @@ void BattleScene::Update()
 
 							for (int i : GetTargetIndices(isTargetingParty, false))
 							{
-								int actualamount = gameData->party[activePlayerIndex].CastMagic(gameData->party[i], usedSpell, isFirstHit);
-								if (actualamount == -1)
+								int actualAmount = gameData->party[activePlayerIndex].CastMagic(gameData->party[i], usedSpell, isFirstHit);
+								if (actualAmount == -1)
 								{
 									msg += "しかしMPが足りないようだ...\n";
 									break;
 								}
 								else
 								{
-									msg += gameData->party[i].GetName() + "のHPが" + std::to_string(actualamount) + "回復した！\n";
+									be.targetsAndAmounts.push_back({ &gameData->party[i], actualAmount });
+									msg += gameData->party[i].GetName() + "のHPが" + std::to_string(actualAmount) + "回復した！\n";
 									isFirstHit = false;//二体目以降はfalseにしてmp消費無しに
 								}
 							}
@@ -388,6 +394,7 @@ void BattleScene::Update()
 									}
 									else
 									{
+										be.targetsAndAmounts.push_back({ &gameData->party[i], actualAmount });
 										msg += gameData->party[i].GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "上昇した！\n";
 										isFirstHit = false;
 									}
@@ -412,6 +419,7 @@ void BattleScene::Update()
 									}
 									else
 									{
+										be.targetsAndAmounts.push_back({ &enemies[i].enemy, actualAmount });
 										msg += enemies[i].enemy.GetName() + "の" + StatTypeToString(usedSpell) + "が" + std::to_string(actualAmount) + "減少した！\n";
 										isFirstHit = false;
 									}
@@ -421,6 +429,7 @@ void BattleScene::Update()
 						}
 					}
 
+					if (!be.targetsAndAmounts.empty()) NotifyBattleEvent(be);
 					msg += "";
 					AdvanceTurnWithMessage(msg);
 				}
@@ -556,17 +565,29 @@ void BattleScene::Update()
 			if (CheckHitKey(KEY_INPUT_RETURN) && !lastKeyInput)
 			{//ターゲットを選択したら
 				std::string msg = "";
+				auto& player = gameData->party[activePlayerIndex];
+				Character& target = [&]() -> Character&
+					{
+						if (!isTargetingParty)
+						{
+							return enemies[targetIndex].enemy;
+						}
+						return gameData->party[targetIndex];
+					}();
+				BattleEvent be = { .actor = &player };
+				int actualAmount = 0;
 				//攻撃処理
 				switch (selectedCommand)
 				{
 					case CommandType::Attack:
 					{
-						int actualDamage = gameData->party[activePlayerIndex].Attack(enemies[targetIndex].enemy);//ここで基礎攻撃力とバフ量の累計を出す
-
+						actualAmount = player.Attack(target);//ここで基礎攻撃力とバフ量の累計を出す
+						be.action = Action::Attack;
+						be.targetsAndAmounts.push_back({ &target, actualAmount });
 						messageManager.Clear();
-						msg += gameData->party[activePlayerIndex].GetName() + "の攻撃!" +
-							enemies[targetIndex].enemy.GetName() + ("に") +
-							std::to_string(actualDamage) + "のダメージ！";
+						msg += player.GetName() + "の攻撃!" +
+							target.GetName() + ("に") +
+							std::to_string(actualAmount) + "のダメージ！";
 						break;
 					}
 
@@ -577,8 +598,6 @@ void BattleScene::Update()
 						//リストの内使った魔法をusedSpellに突っ込む
 						MagicSpell usedSpell = spells[selectedMagicIndex];
 
-						int actualAmount = 0;//メッセージに書く用の数値保管変数
-
 						//魔法の対象が敵か味方かでCastMagicする相手を変える
 						if (isTargetingParty)
 						{
@@ -588,7 +607,6 @@ void BattleScene::Update()
 						{
 							actualAmount = gameData->party[activePlayerIndex].CastMagic(enemies[targetIndex].enemy, usedSpell);
 						}
-
 						messageManager.Clear();
 
 						msg += gameData->party[activePlayerIndex].GetName() + "は" + usedSpell.name + "を唱えた！";
@@ -600,6 +618,9 @@ void BattleScene::Update()
 						}
 						else
 						{
+							be.action = Action::Magic;
+							be.spell = {.name = usedSpell.name, .type = usedSpell.type, .range = TargetRange::Single, .targetStat = usedSpell.targetStat };
+							be.targetsAndAmounts.push_back({ &target, actualAmount });
 							msg += "\n";
 
 							//魔法の種類によってテキストを切り替え
@@ -657,6 +678,7 @@ void BattleScene::Update()
 					msg += "\n" + enemies[targetIndex].enemy.GetName() + "を倒した！";
 				}
 
+				if (!be.targetsAndAmounts.empty()) NotifyBattleEvent(be);
 				msg += "";
 				AdvanceTurnWithMessage(msg); //どっちのターンになってもmessagewaitに飛ばす
 			}
@@ -1200,4 +1222,12 @@ void BattleScene::ChangeState(BattleState next)
 			break;
 	}
 	currentState = next;
+}
+
+void BattleScene::NotifyBattleEvent(const BattleEvent& ev)
+{
+	for (const auto& e : enemies)
+	{
+		e.ai->OnBattleEvent(ev);
+	}
 }
